@@ -66,6 +66,21 @@
   }
 }
 
+.launcherText {
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.launcher[data-compact="true"] {
+  padding: 0 var(--space-2);
+  gap: 0;
+}
+
+.launcher[data-compact="true"] .launcherText {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (max-width: 30rem) {
   .launcherText {
     display: none;

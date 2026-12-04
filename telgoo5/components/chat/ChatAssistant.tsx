@@ -40,6 +40,7 @@ export function ChatAssistant() {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [typing, setTyping] = useState(false);
+  const [compact, setCompact] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
@@ -66,6 +67,14 @@ export function ChatAssistant() {
       update((st) => ({ ...st, chat: [...st.chat, botMsg].slice(-60) }));
       setTyping(false);
     }, delay);
+  }, []);
+
+  // the launcher shows its label only near the top of the page, then shrinks to an icon
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 160);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // open from anywhere
@@ -143,6 +152,8 @@ export function ChatAssistant() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="telgoo5-chat"
+        aria-label="Ask Telgoo5 — open the assistant"
+        data-compact={compact}
         hidden={open}
       >
         <span className={s.launcherIcon} aria-hidden>

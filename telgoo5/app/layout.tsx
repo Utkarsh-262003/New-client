@@ -7,7 +7,14 @@ import { Footer } from "@/components/site/Footer";
 import { themeScript } from "@/components/site/ThemeToggle";
 import { ChatAssistant } from "@/components/chat/ChatAssistant";
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Telgoo5 — Prepaid 5G, minus the small print",
     template: "%s · Telgoo5",

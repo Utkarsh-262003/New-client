@@ -248,6 +248,11 @@ hr {
   border: 0;
 }
 
+/* Tables ignore the 1px box above unless they stop being tables. */
+table.visually-hidden {
+  display: block;
+}
+
 .skip-link {
   position: absolute;
   left: var(--space-4);

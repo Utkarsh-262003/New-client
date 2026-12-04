@@ -780,7 +780,7 @@
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--font-body);
-  font-size: 0.42em;
+  font-size: max(0.42em, 0.625rem);
   font-weight: 700;
   line-height: 1;
   vertical-align: super;
@@ -810,8 +810,8 @@ a.ref:hover {
 .pageArt {
   position: absolute;
   top: 50%;
-  right: max(-6rem, calc((100% - var(--page-max)) / 2 - 4rem));
-  width: clamp(16rem, 34vw, 30rem);
+  right: max(-4rem, calc((100% - var(--page-max)) / 2 - 2rem));
+  width: clamp(14rem, 24vw, 21rem);
   aspect-ratio: 1;
   transform: translateY(-50%);
   pointer-events: none;
