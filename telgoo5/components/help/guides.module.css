@@ -253,7 +253,7 @@
 }
 
 .stepBody {
-  grid-column: 2;
+  grid-column: 1 / -1;
   font-size: var(--text-sm);
   color: var(--ink-2);
   line-height: 1.5;
@@ -261,7 +261,7 @@
 
 @media (max-width: 47.99rem) {
   .step {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-columns: 4.5rem minmax(0, 1fr);
     gap: var(--space-4);
     align-items: start;
   }

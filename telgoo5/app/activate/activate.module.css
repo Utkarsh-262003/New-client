@@ -398,3 +398,10 @@
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+
+/* The head illustration overlaps the deck on small screens; the flow is enough there. */
+@media (max-width: 48rem) {
+  .headArt {
+    display: none;
+  }
+}

@@ -180,7 +180,7 @@ export function ByopClient() {
           </>
         }
         deck="Enter your phone's IMEI and we'll tell you, in plain English, what works: 5G, eSIM, HD Voice and Wi‑Fi calling."
-        art={<Illo name="phone" />}
+        art={<Illo name="swap" />}
       />
 
       <section className={`page ${s.tool}`} aria-labelledby="imei-title">

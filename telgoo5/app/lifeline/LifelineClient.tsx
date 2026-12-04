@@ -107,10 +107,10 @@ export function LifelineClient() {
               <p className={s.offerPrice}>
                 <span className="tnum">$0</span>
                 <span className={s.offerPer}>/mo</span>
-                <Ref n={3} />
               </p>
               <p className={s.offerSub}>
-                Free monthly service for approved households. <Sample />
+                <span>Free monthly service for approved households.</span>
+                <Sample />
               </p>
               <ul className={s.includes}>
                 {INCLUDES.map((i) => (
@@ -154,8 +154,7 @@ export function LifelineClient() {
                 <li>
                   <span className={s.howNum}>3</span>
                   <span>
-                    <strong>Get verified.</strong> The National Verifier confirms you qualify
-                    <Ref n={2} />, then your service starts.
+                    <strong>Get verified.</strong> The National Verifier confirms you qualify, then your service starts.
                   </span>
                 </li>
               </ol>

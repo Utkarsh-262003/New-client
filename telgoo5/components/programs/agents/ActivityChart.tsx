@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { DrawGroup, DrawPath, useInView } from "@/components/viz";
 import type { DayPoint } from "@/lib/programs/agents";
 import s from "./agents.module.css";
@@ -106,7 +106,7 @@ export function ActivityChart({ days }: { days: DayPoint[] }) {
                       className={s.bar}
                       data-today={today || undefined}
                       data-active={active === i || undefined}
-                      style={{ transitionDelay: `${0.35 + i * 0.07}s` }}
+                      style={{ "--d": `${0.35 + i * 0.07}s` } as CSSProperties}
                     />
                   ) : (
                     <circle cx={cx} cy={base} r={2.5} className={s.zeroDot} />
@@ -151,7 +151,8 @@ export function ActivityChart({ days }: { days: DayPoint[] }) {
           </p>
         ) : null}
       </div>
-      <table className="visually-hidden">
+      <div className="visually-hidden">
+      <table>
         <caption>Sales and Lifeline enrollments per day, last 7 days</caption>
         <thead>
           <tr>
@@ -170,6 +171,7 @@ export function ActivityChart({ days }: { days: DayPoint[] }) {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

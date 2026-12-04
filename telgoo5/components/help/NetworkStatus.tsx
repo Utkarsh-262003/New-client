@@ -91,7 +91,7 @@ function StatusBoard() {
         <p className={s.checked} role="status" aria-live="polite">
           {checking ? "Checking…" : checkedAt ? <>Last checked <span className="tnum">{time(checkedAt)}</span> today</> : "Checking…"}
         </p>
-        <Button variant="quiet" size="sm" iconLeft="refresh" onClick={refresh} loading={checking}>
+        <Button variant="secondary" size="sm" iconLeft="refresh" onClick={refresh} loading={checking}>
           Check again
         </Button>
       </div>
@@ -171,23 +171,23 @@ function OutageCheck({ onReport }: { onReport: (zip: string) => void }) {
                 <Sample>Sample result</Sample>
               </span>
             </Status>
-            <div className={s.tips}>
-              <p className={s.tipsTitle}>Still having trouble?</p>
-              <ol className={s.tipList}>
-                <li>Restart your phone, or turn airplane mode on for 10 seconds, then off.</li>
-                <li>
-                  Check your <a href="#guide-apn">APN settings</a> if data won’t connect.
-                </li>
-                <li>
-                  Turn on <a href="#guide-wifi-calling">Wi‑Fi calling</a> for calls indoors.
-                </li>
-              </ol>
-              <Button variant="link" onClick={() => onReport(result.zip)}>
-                Report a problem
-              </Button>
-            </div>
           </>
         ) : null}
+      </div>
+      <div className={s.tips}>
+        <p className={s.tipsTitle}>{result ? "Still having trouble?" : "Quick fixes that often help"}</p>
+        <ol className={s.tipList}>
+          <li>Restart your phone, or turn airplane mode on for 10 seconds, then off.</li>
+          <li>
+            Check your <a href="#guide-apn">APN settings</a> if data won’t connect.
+          </li>
+          <li>
+            Turn on <a href="#guide-wifi-calling">Wi‑Fi calling</a> for calls indoors.
+          </li>
+        </ol>
+        <Button variant="link" onClick={() => onReport(result?.zip ?? (zipError(zip) ? "" : zip))}>
+          Report a problem
+        </Button>
       </div>
     </Panel>
   );

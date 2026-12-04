@@ -15,11 +15,20 @@ export interface SiteSketch {
 
 const NICE = [1, 2, 3, 5, 8, 10, 15, 20, 25];
 
+/**
+ * Distance to the nearest sample site. checkCoverage() can return a negative
+ * value for some ZIPs (signed shift on the hash), so clamp it to a sane miles figure.
+ */
+export function siteMiles(r: CoverageResult): number {
+  return Math.max(0.2, Math.round(Math.abs(r.siteMiles) * 10) / 10);
+}
+
 export function sketchSites(r: CoverageResult): SiteSketch {
   const rand = rng(hash(`sites:${r.zip}`));
   const count = Math.max(3, Math.min(7, r.bars + 2));
-  const rangeMiles = NICE.find((n) => n >= r.siteMiles * 1.8) ?? 25;
-  const nearest = Math.max(0.12, Math.min(0.6, r.siteMiles / rangeMiles));
+  const miles = siteMiles(r);
+  const rangeMiles = NICE.find((n) => n >= miles * 1.8) ?? 25;
+  const nearest = Math.max(0.12, Math.min(0.6, miles / rangeMiles));
   const start = rand() * 360;
   const blips: Blip[] = [];
   for (let i = 0; i < count; i++) {

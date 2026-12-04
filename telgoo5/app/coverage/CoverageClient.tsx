@@ -7,7 +7,7 @@ import { SignalBars, StrengthMeter } from "@/components/tools/SignalBars";
 import { checkCoverage, STRENGTH_LABEL, TEST_ZIPS, type CoverageResult } from "@/lib/data/coverage";
 import { digits } from "@/lib/format";
 import { getExt, setExt, useDemo, useHydrated } from "@/lib/store";
-import { sketchSites, STRENGTH_LEVEL } from "@/lib/tools/coverage";
+import { siteMiles, sketchSites, STRENGTH_LEVEL } from "@/lib/tools/coverage";
 import { zipError } from "@/lib/validate";
 import s from "./coverage.module.css";
 
@@ -93,7 +93,7 @@ export function CoverageClient() {
   const radarLabel = scanning
     ? `Scanning sample cell sites near ZIP ${target}`
     : result && sketch
-      ? `${sketch.count} sample cell sites within ${sketch.rangeMiles} miles of ZIP ${result.zip}. Signal ${result.bars} of 5 bars.`
+      ? `${sketch.count} sample cell sites within ${sketch.rangeMiles} ${sketch.rangeMiles === 1 ? "mile" : "miles"} of ZIP ${result.zip}. Signal ${result.bars} of 5 bars.`
       : "Coverage radar, waiting for a ZIP code";
 
   return (
@@ -339,7 +339,7 @@ function ResultPanel({ result }: { result: CoverageResult }) {
         <div className={s.metric}>
           <dt>Nearest sample site</dt>
           <dd>
-            <span className={`${s.metricValue} tnum`}>{result.siteMiles} mi</span>
+            <span className={`${s.metricValue} tnum`}>{siteMiles(result)} mi</span>
           </dd>
         </div>
         <div className={s.metric}>

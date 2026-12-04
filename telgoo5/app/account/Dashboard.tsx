@@ -48,7 +48,9 @@ export function Dashboard({ account }: { account: Account }) {
   }, []);
 
   const q = accountQuote(account);
-  const qNoAutopay = quote({ lines: account.lines.map((l) => ({ planId: l.planId, addons: l.addons })), autopay: false });
+  const quoteLines = account.lines.map((l) => ({ planId: l.planId, addons: l.addons }));
+  const qNoAutopay = quote({ lines: quoteLines, autopay: false });
+  const qWithAutopay = quote({ lines: quoteLines, autopay: true });
   const renew = nextRenewal(account);
   const activeCount = account.lines.filter((l) => l.status === "active").length;
   const pendingCount = account.lines.filter((l) => l.status === "pending").length;
@@ -108,7 +110,9 @@ export function Dashboard({ account }: { account: Account }) {
                 }
                 sub={
                   <>
-                    {account.autopay ? `Includes ${money(-q.autopayTotal)} autopay credit` : `${money(qNoAutopay.monthly - quote({ lines: account.lines.map((l) => ({ planId: l.planId, addons: l.addons })), autopay: true }).monthly)} less with autopay`}{" "}
+                    {account.autopay
+                      ? `Includes ${money(-q.autopayTotal)} autopay credit`
+                      : `${money(qNoAutopay.monthly - qWithAutopay.monthly)} less with autopay`}{" "}
                     <Sample>Sample</Sample>
                   </>
                 }

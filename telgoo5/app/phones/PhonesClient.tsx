@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import {
   Button,
   DataList,
@@ -73,7 +73,12 @@ export function PhonesClient() {
   const [condition, setCondition] = useState<Condition>("any");
   const [sort, setSort] = useState<Sort>("low");
   const [colors, setColors] = useState<Record<string, string>>(() => Object.fromEntries(PHONES.map((p) => [p.id, p.colors[0].name])));
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenIdState] = useState<string | null>(null);
+  const openRef = useRef<string | null>(null);
+  const setOpenId = useCallback((id: string | null) => {
+    openRef.current = id;
+    setOpenIdState(id);
+  }, []);
   const [planId, setPlanId] = useState<PlanId>("plus");
   const [cartError, setCartError] = useState<string | null>(null);
 
@@ -90,21 +95,24 @@ export function PhonesClient() {
     window.history.replaceState(null, "", `?phone=${encodeURIComponent(id)}`);
   };
 
+  // The dialog can report a close more than once (cancel + close); only act on the first.
   const close = useCallback(() => {
-    setOpenId((current) => {
-      if (current !== null) window.history.replaceState(null, "", window.location.pathname);
-      return null;
-    });
-  }, []);
+    if (openRef.current === null) return;
+    setOpenId(null);
+    window.history.replaceState(null, "", window.location.pathname);
+  }, [setOpenId]);
 
-  const onQuery = useCallback((value: string | null) => {
-    if (value && getPhone(value)) {
-      setOpenId(value);
-      setCartError(null);
-    } else if (value === null) {
-      setOpenId(null);
-    }
-  }, []);
+  const onQuery = useCallback(
+    (value: string | null) => {
+      if (value && getPhone(value)) {
+        setOpenId(value);
+        setCartError(null);
+      } else if (value === null) {
+        setOpenId(null);
+      }
+    },
+    [setOpenId],
+  );
 
   const phone = openId ? getPhone(openId) : undefined;
   const lineCount = Math.min(5, (hydrated ? cart.lines.length : 0) + 1);
@@ -136,7 +144,7 @@ export function PhonesClient() {
           </>
         }
         deck="Every phone here works on our 5G network and supports eSIM. You pay the price you see — no financing, no credit check, no contract."
-        art={<Illo name="badge" />}
+        art={<Illo name="phone" />}
       />
 
       <section className={`page ${s.shop}`} aria-labelledby="shop-title">
@@ -374,7 +382,8 @@ function PhoneDetail({
 
       {cartError ? <Status tone="error">{cartError}</Status> : null}
       <Button block size="lg" onClick={onAdd} icon="arrowRight" disabled={!ready}>
-        Add phone + plan to cart
+        <span className={s.labelLong}>Add phone + plan to cart</span>
+        <span className={s.labelShort}>Add to cart</span>
       </Button>
       <p className={s.fine}>
         <Icon name="info" size={16} />

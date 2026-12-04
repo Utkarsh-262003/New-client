@@ -108,7 +108,7 @@ export function LinePanel({
             max={unlimited ? PRIORITY_GB : allowance}
             unlimited={unlimited}
             label={`${gb(line.usage.dataGb)}`}
-            sub={unlimited ? `GB of ${PRIORITY_GB} priority` : `of ${gb(allowance)} GB`}
+            sub={unlimited ? "GB used" : `of ${gb(allowance)} GB`}
             ariaLabel={
               unlimited
                 ? `Data: ${gb(line.usage.dataGb)} GB used, unlimited, ${PRIORITY_GB} GB priority`
@@ -116,7 +116,8 @@ export function LinePanel({
             }
           />
           <p className={s.meterCaption}>
-            Data
+            {unlimited ? "Data · unlimited" : "Data"}
+            {unlimited ? <span className={s.meterExtra}>of {PRIORITY_GB} GB priority</span> : null}
             {topup ? <span className={s.meterExtra}>+{topup} GB top-up</span> : null}
           </p>
         </div>

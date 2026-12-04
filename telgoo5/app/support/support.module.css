@@ -1,0 +1,21 @@
+/* /support page rhythm. Components own their own styles in components/help. */
+
+.body {
+  display: grid;
+  gap: clamp(var(--space-8), 8vw, var(--space-9));
+  padding-bottom: clamp(var(--space-8), 8vw, var(--space-9));
+}
+
+.section {
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+/* Full-bleed mint band for the guides; panels inside stay white. */
+.band {
+  background: var(--paper-2);
+  border-radius: var(--radius-4);
+  padding-block: clamp(var(--space-8), 8vw, var(--space-9));
+  margin-bottom: clamp(var(--space-8), 8vw, var(--space-9));
+  scroll-margin-top: var(--header-h);
+}

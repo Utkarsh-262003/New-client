@@ -119,12 +119,12 @@ export function FaqBrowser() {
           title={
             <>
               Straight <span className="hl">answers</span>
+              <Ref n={1} />
             </>
           }
           deck={
             <>
               The questions people ask most, answered in a few sentences each.
-              <Ref n={1} />
             </>
           }
         />

@@ -386,7 +386,6 @@
 .netHubText {
   fill: var(--accent-ink);
   font-family: var(--font-display);
-  font-size: 28px;
   font-weight: 800;
 }
 
@@ -521,6 +520,10 @@
 
 .confirmCheck {
   color: var(--accent-ink);
+}
+
+.confirmCheck path {
+  stroke-width: 7px;
 }
 
 @media (prefers-reduced-motion: reduce) {

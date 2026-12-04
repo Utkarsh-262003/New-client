@@ -17,7 +17,6 @@ export interface NetLine {
 
 const ROW = 46;
 const PAD = 8;
-const HUB_X = 46;
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -58,9 +57,13 @@ export function LineNetwork({ lines, max = 5, label }: { lines: NetLine[]; max?:
 
   const h = max * ROW + PAD * 2;
   const hubY = h / 2;
-  const nodeX = Math.round(Math.max(w * 0.4, Math.min(w - 250, w * 0.62)));
+  const narrow = w < 420;
+  const HUB_X = narrow ? 42 : 72;
+  const half = narrow ? 18 : 24;
+  const ring = HUB_X - 2;
+  const nodeX = Math.round(narrow ? w - 122 : Math.max(w * 0.45, w - 190));
   const y = (i: number) => PAD + ROW * i + ROW / 2;
-  const x0 = HUB_X + 24;
+  const x0 = HUB_X + half;
   const x1 = nodeX - 17;
   const pathFor = (i: number) => {
     const k = (x1 - x0) * 0.5;
@@ -76,11 +79,11 @@ export function LineNetwork({ lines, max = 5, label }: { lines: NetLine[]; max?:
       <svg ref={svgRef} className={s.netSvg} viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden>
         {/* hub rings */}
         <g className={s.netRings}>
-          <circle cx={HUB_X} cy={hubY} r={40} opacity={0.5} />
-          <circle cx={HUB_X} cy={hubY} r={64} opacity={0.3} />
-          <circle cx={HUB_X} cy={hubY} r={90} opacity={0.16} />
-          <circle className={s.netPulse} cx={HUB_X} cy={hubY} r={96} />
-          <circle className={s.netPulse} cx={HUB_X} cy={hubY} r={96} style={{ animationDelay: "1.6s" }} />
+          <circle cx={HUB_X} cy={hubY} r={Math.round(ring * 0.62)} opacity={0.5} />
+          <circle cx={HUB_X} cy={hubY} r={Math.round(ring * 0.81)} opacity={0.3} />
+          <circle cx={HUB_X} cy={hubY} r={ring} opacity={0.16} />
+          <circle className={s.netPulse} cx={HUB_X} cy={hubY} r={ring} />
+          <circle className={s.netPulse} cx={HUB_X} cy={hubY} r={ring} style={{ animationDelay: "1.8s" }} />
         </g>
 
         {/* empty slots */}
@@ -99,7 +102,7 @@ export function LineNetwork({ lines, max = 5, label }: { lines: NetLine[]; max?:
           <Link key={`${l.id}-${i}`} d={pathFor(i)} delay={firstIds.current?.has(l.id) ? i * 0.16 : 0} />
         ))}
         {motion
-          ? lines.map((l, i) => <PacketPath key={`p-${l.id}-${i}-${w}`} d={pathFor(i)} dur={2.6 + i * 0.35} delay={0.9 + i * 0.45} r={3.5} />)
+          ? lines.map((l, i) => <PacketPath key={`p-${l.id}-${i}-${w}`} d={pathFor(i)} dur={2.4 + i * 0.45} delay={0} r={3.5} />)
           : null}
 
         {/* nodes */}
@@ -117,8 +120,8 @@ export function LineNetwork({ lines, max = 5, label }: { lines: NetLine[]; max?:
         ))}
 
         {/* hub */}
-        <rect x={HUB_X - 24} y={hubY - 24} width={48} height={48} rx={14} className={s.netHub} />
-        <text x={HUB_X} y={hubY + 1} className={s.netHubText} textAnchor="middle" dominantBaseline="central">
+        <rect x={HUB_X - half} y={hubY - half} width={half * 2} height={half * 2} rx={half * 0.58} className={s.netHub} />
+        <text x={HUB_X} y={hubY + 1} className={s.netHubText} style={{ fontSize: half * 1.15 }} textAnchor="middle" dominantBaseline="central">
           5
         </text>
       </svg>

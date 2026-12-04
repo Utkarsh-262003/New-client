@@ -47,6 +47,7 @@ function build(tac: string, serial: string): string {
 export const TEST_IMEIS = [
   { imei: build("35512810", "482913"), label: "iPhone, works" },
   { imei: build("35693110", "117204"), label: "Android, works" },
+  { imei: build("35467011", "123456"), label: "Older phone, 4G only" },
   { imei: build("35898710", "640331"), label: "Still locked" },
   { imei: build("01325600", "902118"), label: "Won't work" },
 ] as const;

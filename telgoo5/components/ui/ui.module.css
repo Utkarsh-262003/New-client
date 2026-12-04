@@ -821,11 +821,17 @@ a.ref:hover {
 
 @media (max-width: 48rem) {
   .pageArt {
-    top: 0;
-    right: -7rem;
-    width: 16rem;
+    top: -2.5rem;
+    right: -5rem;
+    width: 12rem;
     transform: none;
-    opacity: 0.5;
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 30rem) {
+  .pageArt {
+    display: none;
   }
 }
 

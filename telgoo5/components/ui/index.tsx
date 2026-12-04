@@ -41,7 +41,7 @@ interface ButtonBaseProps {
 }
 
 type ButtonProps = ButtonBaseProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
-type LinkButtonProps = ButtonBaseProps & { href: string; onClick?: () => void; "aria-label"?: string; target?: string };
+type LinkButtonProps = ButtonBaseProps & { href: string; onClick?: () => void; "aria-label"?: string; target?: string; rel?: string };
 
 function btnClass({ variant = "primary", size = "md", block, className }: ButtonBaseProps) {
   return cx(s.btn, s[variant], size !== "md" && s[size], block && s.block, className);
@@ -59,9 +59,16 @@ export function Button(props: ButtonProps | LinkButtonProps) {
     </>
   );
   if ("href" in props && props.href !== undefined) {
-    const { href, onClick, target } = props as LinkButtonProps;
+    const { href, onClick, target, rel } = props as LinkButtonProps;
     return (
-      <Link href={href} className={cls} onClick={onClick} target={target} aria-label={props["aria-label"]}>
+      <Link
+        href={href}
+        className={cls}
+        onClick={onClick}
+        target={target}
+        rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
+        aria-label={props["aria-label"]}
+      >
         {inner}
       </Link>
     );

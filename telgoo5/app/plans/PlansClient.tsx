@@ -155,8 +155,8 @@ function Plans({ initial }: { initial: Init }) {
           {
             label: (
               <>
-                Multi-line, {plural(eligible, "line")} × {money(perLineOff)}
-                <Ref n={5} />
+                Multi-line
+                <Ref n={5} />, {plural(eligible, "line")} × {money(perLineOff)}
               </>
             ),
             value: `−${money(-q.multiLineTotal)}`,
@@ -333,7 +333,7 @@ function Plans({ initial }: { initial: Init }) {
               {q.savingsMonthly > 0 ? (
                 <p className={s.savings}>
                   <Icon name="check" size={16} />
-                  You save {money2(q.savingsMonthly)} a month versus paying for each line alone.
+                  Discounts take {money2(q.savingsMonthly)} off every month.
                 </p>
               ) : null}
               <div className={s.dueBox}>
@@ -344,7 +344,8 @@ function Plans({ initial }: { initial: Init }) {
                     {
                       label: (
                         <>
-                          Est. tax &amp; fees, {Math.round(SAMPLE_TAX_RATE * 100)}%<Ref n={7} />
+                          Est. tax &amp; fees
+                          <Ref n={7} />, {Math.round(SAMPLE_TAX_RATE * 100)}%
                         </>
                       ),
                       value: money2(q.taxEstimate),

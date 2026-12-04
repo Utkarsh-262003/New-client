@@ -83,7 +83,7 @@ export function checkCoverage(zipRaw: string): CoverageResult {
   const lte = STRENGTHS[Math.max(0, Math.min(4, tier))];
   const indoor = STRENGTHS[Math.max(0, Math.min(4, tier - 1 - (h % 3 === 0 ? 1 : 0)))];
   const bars = Math.max(1, Math.min(5, tier));
-  const siteMiles = Math.round((0.3 + ((h >> 4) % 40) / 10 + (5 - tier) * 2.2) * 10) / 10;
+  const siteMiles = Math.round((0.3 + ((h >>> 4) % 40) / 10 + (5 - tier) * 2.2) * 10) / 10;
   const top = [0, 8, 35, 120, 380, 640][tier];
   const low = Math.round(top * 0.35);
 

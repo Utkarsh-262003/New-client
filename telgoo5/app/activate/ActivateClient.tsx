@@ -473,7 +473,7 @@ export function ActivateClient() {
           </>
         }
         deck="A SIM card or an eSIM, a quick phone check, a plan and a number. We'll tell you exactly what happens at each step."
-        art={<Illo name="sim" />}
+        art={<Illo name="sim" className={s.headArt} />}
       />
 
       <div className={`page ${s.body}`}>

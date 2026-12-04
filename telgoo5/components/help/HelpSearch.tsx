@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Button, Icon, IconButton, Panel, Tag } from "@/components/ui";
 import { FAQ_CATEGORIES } from "@/lib/data/faq";
-import { highlight, type FaqHit } from "@/lib/help/search";
+import { highlight, matchesText, type FaqHit } from "@/lib/help/search";
 import type { Guide } from "@/lib/help/guides";
 import { openAssistant } from "@/lib/help/dom";
 import { FaqActions } from "./FaqBrowser";
@@ -210,18 +210,32 @@ export function SearchResults({
             </div>
           ) : null}
           <ol className={s.hitList}>
-            {hits.map(({ faq }) => (
+            {hits.map(({ faq }) => {
+              const kws = faq.keywords.filter((k) => matchesText(k, tokens));
+              return (
               <li key={faq.id} className={s.hit} id={`result-${faq.id}`}>
                 <Tag>{CAT_LABEL[faq.category]}</Tag>
                 <h3 className={s.hitQ}>
                   <Hl text={faq.q} tokens={tokens} />
                 </h3>
+                {kws.length ? (
+                  <p className={s.alsoMatches}>
+                    Matches{" "}
+                    {kws.map((k, i) => (
+                      <span key={k}>
+                        {i ? ", " : ""}
+                        <Hl text={k} tokens={tokens} />
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
                 <p className={s.hitText}>
                   <Hl text={faq.a} tokens={tokens} />
                 </p>
                 <FaqActions faq={faq} />
               </li>
-            ))}
+              );
+            })}
           </ol>
           <p className={s.notIt}>
             Not what you need?{" "}

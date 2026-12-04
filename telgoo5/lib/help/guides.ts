@@ -134,7 +134,7 @@ export const GUIDES: Guide[] = [
     title: "Transfer your number",
     short: "Transfer your number",
     summary: "Bring the number you already have. Your old carrier closes that account for you when the move completes.",
-    time: "About 10 minutes, then a short wait",
+    time: "About 10 minutes",
     needs: ["Your current account number", "A transfer PIN from your current carrier"],
     keywords: ["port", "port-in", "transfer", "keep number", "switch", "move", "pin"],
     steps: [

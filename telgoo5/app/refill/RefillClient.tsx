@@ -154,7 +154,10 @@ export function RefillClient() {
     }
     setFound({ accountId: hit.account.id, lineId: hit.line.id });
     setChoice("renew");
-    setNewPlan(PLANS.find((p) => p.id !== hit.line.planId && p.price > PLAN_BY_ID[hit.line.planId].price)?.id ?? PLANS.find((p) => p.id !== hit.line.planId)!.id);
+    const curPrice = PLAN_BY_ID[hit.line.planId].price;
+    const higher = PLANS.find((p) => p.price > curPrice);
+    const lower = [...PLANS].reverse().find((p) => p.price < curPrice);
+    setNewPlan((higher ?? lower ?? PLANS[0]).id);
     setAddons([]);
     setChooseErr(null);
     setStep(1);
@@ -352,8 +355,11 @@ export function RefillClient() {
       </p>
       {newRenewsOn ? (
         <p className={s.summaryNote}>
-          <Icon name="calendar" size={16} /> Next renewal moves to {date(newRenewsOn)}
-          <Ref n={2} />
+          <Icon name="calendar" size={16} />
+          <span>
+            Next renewal moves to {date(newRenewsOn)}
+            <Ref n={2} />
+          </span>
         </p>
       ) : choice === "credit" ? (
         <p className={s.summaryNote}>
@@ -382,7 +388,7 @@ export function RefillClient() {
           </>
         }
         deck="Enter a Telgoo5 number, pick what to pay for, and you're done in about a minute. Paying for someone else? That works too."
-        art={<Illo name="phone" />}
+        art={<Illo name="phone" className={s.headArt} />}
       />
 
       <div className={`page ${s.body}`}>
@@ -511,7 +517,8 @@ export function RefillClient() {
                           }))}
                         />
                         <p className={s.subNote}>
-                          {PLAN_BY_ID[newPlan].name}: {PLAN_BY_ID[newPlan].data} data, {PLAN_BY_ID[newPlan].hotspot.toLowerCase()} hotspot.{" "}
+                          {PLAN_BY_ID[newPlan].name}: {PLAN_BY_ID[newPlan].data} data,{" "}
+                          {PLAN_BY_ID[newPlan].hotspotGb ? `${PLAN_BY_ID[newPlan].hotspot} hotspot` : "no hotspot"}.{" "}
                           {PLAN_BY_ID[newPlan].forWho} Starts as soon as you pay.
                           {newPlan === "lite" && line.addons.includes("hotspot10") ? " Lite has no hotspot, so Hotspot +10 GB comes off." : ""}
                         </p>
