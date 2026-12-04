@@ -7,6 +7,7 @@
 
 .heroGrid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
   align-items: center;
 }
@@ -20,6 +21,7 @@
 
 .heroCopy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   align-content: start;
 }
@@ -104,6 +106,7 @@
 .builder {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   padding: clamp(var(--space-5), 3vw, var(--space-6));
   border-radius: var(--radius-4);
@@ -347,6 +350,7 @@
 /* ================================================================ Section shared */
 .sectionIntro {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
@@ -367,12 +371,14 @@
 /* ================================================================ Quick checks */
 .checks {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding-block: var(--space-8);
 }
 
 .checkGrid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
@@ -384,6 +390,7 @@
 
 .check {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   align-content: start;
   padding: clamp(var(--space-5), 3vw, var(--space-6));
@@ -597,6 +604,7 @@
 /* ================================================================ Plans */
 .plans {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding-block: var(--space-8);
 }
@@ -921,6 +929,7 @@
 /* ================================================================ Lifeline band */
 .lifeline {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   align-items: center;
   margin-block: var(--space-7);
@@ -948,6 +957,7 @@
 
 .lifelineCopy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
@@ -974,6 +984,7 @@
 /* ================================================================ Service index */
 .services {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding-block: var(--space-7);
 }
@@ -1058,6 +1069,7 @@
 /* ================================================================ FAQ */
 .faq {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding-block: var(--space-8) 0;
 }
@@ -1076,6 +1088,7 @@
 
 .faqSide {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   align-content: start;
 }
