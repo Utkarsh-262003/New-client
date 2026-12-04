@@ -1,0 +1,251 @@
+/* Network status board (sample) + outage check */
+
+.wrap {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* ------------------------------------------------ Board */
+.board {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.boardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.liveDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-ink);
+}
+
+.boardTitle {
+  font-size: var(--text-2xl);
+  font-weight: 750;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  max-width: 18ch;
+}
+
+.pulse {
+  color: var(--accent);
+  margin-inline: calc(-1 * clamp(var(--space-5), 3vw, var(--space-6)));
+  padding-inline: clamp(var(--space-5), 3vw, var(--space-6));
+  overflow: hidden;
+}
+
+.pulseSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.gridLine {
+  fill: none;
+  stroke: var(--paper-3);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+.endDot {
+  fill: var(--accent);
+}
+
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-6);
+}
+
+@media (min-width: 40rem) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1.5px solid var(--paper-3);
+  min-width: 0;
+}
+
+.svcText {
+  display: grid;
+  min-width: 0;
+}
+
+.svcName {
+  font-weight: 650;
+}
+
+.svcDetail {
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+.svcState {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.okDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.boardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.checked {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------ Outage check */
+.outage {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.outageHead {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.outageTitle {
+  font-size: var(--text-xl);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.muted {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.outageForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.outageBtn {
+  margin-top: calc(var(--text-sm) * 1.55 + var(--space-2));
+  min-height: 3.25rem;
+}
+
+@media (max-width: 23rem) {
+  .outageForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .outageBtn {
+    margin-top: 0;
+  }
+}
+
+.outageResult {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.outageResult:empty {
+  display: none;
+}
+
+.resultHead {
+  display: block;
+  font-weight: 650;
+  font-size: var(--text-base);
+}
+
+.resultDetail {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+}
+
+.resultSample {
+  display: block;
+  margin-top: var(--space-2);
+}
+
+.tips {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  font-size: var(--text-sm);
+}
+
+.tipsTitle {
+  font-weight: 650;
+}
+
+.tipList {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: var(--space-1);
+  color: var(--ink-2);
+}
+
+.tipList a {
+  color: var(--accent-text);
+  font-weight: 600;
+}

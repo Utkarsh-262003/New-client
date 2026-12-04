@@ -1,0 +1,59 @@
+/* FAQ by category */
+
+.wrap {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.cats {
+  margin-top: var(--space-2);
+}
+
+.count {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.answer {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.answerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.copy,
+.inlineBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  border-radius: var(--radius-1);
+  white-space: nowrap;
+  transition: color var(--dur-1) var(--ease-out);
+}
+
+.inlineBtn {
+  font-size: inherit;
+}
+
+.copy:hover,
+.inlineBtn:hover {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+.copy:active,
+.inlineBtn:active {
+  color: var(--ink-2);
+}

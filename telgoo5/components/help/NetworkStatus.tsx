@@ -26,7 +26,7 @@ function HealthPulse() {
   return (
     <div ref={ref} className={s.pulse} aria-hidden>
       <svg ref={svgRef} viewBox="0 0 600 90" className={s.pulseSvg}>
-        <path className={s.grid} d="M0 18H600M0 58H600M0 88H600" />
+        <path className={s.gridLine} d="M0 18H600M0 58H600M0 88H600" />
         <DrawGroup seen={seen}>
           <DrawPath d={PULSE} accent width={2.5} duration={2.4} />
         </DrawGroup>
