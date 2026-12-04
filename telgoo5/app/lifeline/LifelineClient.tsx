@@ -72,7 +72,7 @@ export function LifelineClient() {
             Phone service that <span className="hl">costs nothing</span>, if you qualify.
           </>
         }
-        deck="Lifeline is a federal program that helps households with lower incomes pay for phone or internet service. With Telgoo5, approved customers get a full plan with no monthly bill."
+        deck="Lifeline is a federal program that helps households with lower incomes pay for phone or internet service. With Telgoo5, approved customers get a full plan with no monthly bill (sample offer for this demo)."
         art={<Illo name="shield" />}
       >
         <div className={s.headActions}>

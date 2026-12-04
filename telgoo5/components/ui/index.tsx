@@ -620,6 +620,7 @@ export function Dialog({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -635,10 +636,10 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      aria-labelledby="dialog-title"
+      aria-labelledby={titleId}
     >
       <div className={s.dialogHead}>
-        <h2 className={s.dialogTitle} id="dialog-title">
+        <h2 className={s.dialogTitle} id={titleId}>
           {title}
         </h2>
         <IconButton icon="x" label="Close" onClick={onClose} />

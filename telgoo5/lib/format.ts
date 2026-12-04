@@ -47,6 +47,16 @@ export function expiryInput(s: string): string {
   return d.length <= 2 ? d : `${d.slice(0, 2)}/${d.slice(2)}`;
 }
 
+/** Card network from the number's prefix. */
+export function cardBrand(cardNumber: string): string {
+  const d = digits(cardNumber);
+  if (/^4/.test(d)) return "Visa";
+  if (/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(d)) return "Mastercard";
+  if (/^3[47]/.test(d)) return "Amex";
+  if (/^(6011|65|64[4-9])/.test(d)) return "Discover";
+  return "Card";
+}
+
 export function maskCard(cardNumber: string): string {
   const d = digits(cardNumber);
   return `•••• ${d.slice(-4)}`;

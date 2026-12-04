@@ -3,11 +3,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatedNumber, Button, Icon, IconButton, Panel, Sample, SectionHead, Status, Switch, Tag, TextField } from "@/components/ui";
 import { Stat, paymentKindLabel } from "@/components/self-service";
-import { quote } from "@/lib/pricing";
 import { date, dateShortFmt, money, money2, plural } from "@/lib/format";
 import { findAccountByEmail, logout, updateAccount, useDemo, type Account } from "@/lib/store";
 import { emailError, required, zipError } from "@/lib/validate";
-import { accountQuote, daysLeft, firstName, methodLabel, nextRenewal } from "@/lib/self-service";
+import { accountTotals, daysLeft, firstName, methodLabel, nextRenewal } from "@/lib/self-service";
 import { AccountDialogs } from "./AccountDialogs";
 import { LinePanel } from "./LinePanel";
 import s from "./account.module.css";
@@ -47,10 +46,7 @@ export function Dashboard({ account }: { account: Account }) {
     return () => io.disconnect();
   }, []);
 
-  const q = accountQuote(account);
-  const quoteLines = account.lines.map((l) => ({ planId: l.planId, addons: l.addons }));
-  const qNoAutopay = quote({ lines: quoteLines, autopay: false });
-  const qWithAutopay = quote({ lines: quoteLines, autopay: true });
+  const totals = accountTotals(account);
   const renew = nextRenewal(account);
   const activeCount = account.lines.filter((l) => l.status === "active").length;
   const pendingCount = account.lines.filter((l) => l.status === "pending").length;
@@ -104,15 +100,15 @@ export function Dashboard({ account }: { account: Account }) {
                 label="Monthly total"
                 value={
                   <>
-                    <AnimatedNumber value={q.monthly} format={money} />
+                    <AnimatedNumber value={totals.monthly} format={money} />
                     <span className={s.per}>/mo</span>
                   </>
                 }
                 sub={
                   <>
                     {account.autopay
-                      ? `Includes ${money(-q.autopayTotal)} autopay credit`
-                      : `${money(qNoAutopay.monthly - qWithAutopay.monthly)} less with autopay`}{" "}
+                      ? `Includes ${money(totals.autopaySaving)} autopay credit`
+                      : `${money(totals.autopaySaving)} less with autopay`}{" "}
                     <Sample>Sample</Sample>
                   </>
                 }
@@ -127,7 +123,7 @@ export function Dashboard({ account }: { account: Account }) {
             </div>
             {account.credit > 0 ? (
               <p className={s.credit}>
-                <Icon name="check" size={16} /> {money2(account.credit)} account credit — used first at your next renewal.
+                <Icon name="check" size={16} /> {money2(account.credit)} account credit on file.
               </p>
             ) : null}
             <div className={s.quick}>
@@ -228,9 +224,7 @@ export function Dashboard({ account }: { account: Account }) {
 
 function Billing({ account, open, payNumber }: { account: Account; open: (k: DialogKind, l?: string, p?: string) => void; payNumber?: string }) {
   const [note, setNote] = useState<{ tone: "success" | "error" | "info"; text: string } | null>(null);
-  const lines = account.lines.map((l) => ({ planId: l.planId, addons: l.addons }));
-  const withAp = quote({ lines, autopay: true }).monthly;
-  const without = quote({ lines, autopay: false }).monthly;
+  const { withAutopay: withAp, withoutAutopay: without } = accountTotals(account);
 
   function toggleAutopay(v: boolean) {
     if (v && !account.methods.length) {

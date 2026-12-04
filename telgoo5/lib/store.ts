@@ -12,7 +12,7 @@ import { useSyncExternalStore } from "react";
 import type { AddonId, PlanId, Term } from "./data/plans";
 import { PLAN_BY_ID } from "./data/plans";
 import { getPhone } from "./data/phones";
-import { addDays, digits, maskCard, reference, uid } from "./format";
+import { addDays, cardBrand, digits, maskCard, reference, uid } from "./format";
 import { quote, type Quote } from "./pricing";
 
 /* ------------------------------------------------------------------ */
@@ -488,9 +488,10 @@ export function addPayment(accountId: string, p: Omit<Payment, "id" | "ref" | "d
 }
 
 /** Picks an unused fictional number: AAA-555-01XX. */
-export function assignNumber(areaCode?: string): string {
+export function assignNumber(areaCode?: string, exclude?: Set<string>): string {
   const ac = /^[2-9]\d{2}$/.test(areaCode ?? "") ? (areaCode as string) : "512";
   const used = new Set(getState().accounts.flatMap((a) => a.lines.map((l) => l.number)));
+  exclude?.forEach((n) => used.add(n));
   for (let i = 0; i < 200; i++) {
     const n = `${ac}55501${String(Math.floor(Math.random() * 100)).padStart(2, "0")}`;
     if (!used.has(n)) return n;
@@ -527,7 +528,8 @@ export function placeOrder(input: PlaceOrderInput): Order {
   const now = new Date().toISOString();
   const renewsOn = addDays(now, 30 * cart.term);
   const last4 = digits(input.card.number).slice(-4);
-  const methodLabel = `Visa ${maskCard(input.card.number)}`;
+  const brand = cardBrand(input.card.number);
+  const methodLabel = `${brand} ${maskCard(input.card.number)}`;
 
   let account = s.accounts.find((a) => a.id === s.session.accountId) ?? findAccountByEmail(input.contact.email);
   const isNew = !account;
@@ -547,8 +549,10 @@ export function placeOrder(input: PlaceOrderInput): Order {
     };
   }
 
+  const taken = new Set<string>();
   const orderLines: OrderLine[] = cart.lines.map((l) => {
-    const assignedNumber = l.numberMode === "port" && l.port ? digits(l.port.number) : assignNumber(l.areaCode);
+    const assignedNumber = l.numberMode === "port" && l.port ? digits(l.port.number) : assignNumber(l.areaCode, taken);
+    taken.add(assignedNumber);
     return { ...l, assignedNumber };
   });
 
@@ -584,7 +588,7 @@ export function placeOrder(input: PlaceOrderInput): Order {
       tax: totals.tax,
       total: totals.total,
     },
-    payment: { brand: "Visa", last4 },
+    payment: { brand, last4 },
     status: "placed",
     agentId: input.agentId ?? s.session.agentId ?? undefined,
   };
@@ -607,7 +611,7 @@ export function placeOrder(input: PlaceOrderInput): Order {
     payments: [payment, ...account.payments],
     methods: account.methods.some((m) => m.last4 === last4)
       ? account.methods
-      : [...account.methods, { id: uid(), brand: "Visa", last4, expiry: input.card.expiry }],
+      : [...account.methods, { id: uid(), brand, last4, expiry: input.card.expiry }],
   };
 
   update((st) => ({

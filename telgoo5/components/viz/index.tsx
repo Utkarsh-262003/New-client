@@ -116,7 +116,7 @@ export function DrawPath({
       pathLength={1}
       className={cx(v.draw, accent ? v.illoAccent : v.illoLine, className)}
       strokeWidth={width}
-      style={{ "--draw-delay": `${delay}s`, "--draw-dur": `${duration}s` } as CSSProperties}
+      style={{ "--draw-delay": `${delay}s`, "--draw-dur": `${duration}s`, strokeWidth: width } as CSSProperties}
     />
   );
 }
@@ -130,7 +130,7 @@ export function PacketPath({ d, dur = 4, delay = 0, r = 3 }: { d: string; dur?: 
   const motion = useMotionOK();
   if (!motion) return null;
   return (
-    <circle r={r} className={v.core} style={{ color: "var(--accent)" }}>
+    <circle r={r} className={v.core} style={{ color: "var(--accent)" }} opacity={0}>
       <animateMotion dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" path={d} rotate="auto" />
       <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" />
     </circle>

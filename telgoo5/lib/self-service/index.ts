@@ -2,7 +2,9 @@
  * Helpers shared by /activate, /refill and /account.
  * All money figures come from lib/pricing (SAMPLE pricing).
  */
-import { PLAN_BY_ID, SAMPLE_TAX_RATE, type PlanId } from "@/lib/data/plans";
+import { MAX_LINES, PLAN_BY_ID, SAMPLE_TAX_RATE, type PlanId } from "@/lib/data/plans";
+
+export { MAX_LINES };
 import { quote } from "@/lib/pricing";
 import { addDays, daysBetween, digits } from "@/lib/format";
 import { cardDeclines, getExt, getState, setExt, type Account, type Line, type PaymentMethod } from "@/lib/store";
@@ -17,23 +19,36 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
  * account (multi-line discount) and the account's autopay setting.
  */
 export function lineMonthly(account: Account, lineId: string, opts: { planId?: PlanId; autopay?: boolean } = {}): number {
-  const q = quote({
-    lines: account.lines.map((l) => ({ planId: l.id === lineId && opts.planId ? opts.planId : l.planId, addons: l.addons })),
-    autopay: opts.autopay ?? account.autopay,
-  });
-  const i = account.lines.findIndex((l) => l.id === lineId);
-  return i >= 0 ? q.lines[i].monthly : 0;
+  return lineQuote(account, lineId, opts)?.line.monthly ?? 0;
+}
+
+/**
+ * Quote line for one line on an account. The target goes first so quote()'s
+ * MAX_LINES cap can never drop it; the others only set the line count.
+ */
+export function lineQuote(account: Account, lineId: string, opts: { planId?: PlanId; autopay?: boolean } = {}) {
+  const target = account.lines.find((l) => l.id === lineId);
+  if (!target) return null;
+  const planId = opts.planId ?? target.planId;
+  const addons = planId === "lite" ? target.addons.filter((a) => a !== "hotspot10") : target.addons;
+  const others = account.lines.filter((l) => l.id !== lineId).map((l) => ({ planId: l.planId, addons: l.addons }));
+  const q = quote({ lines: [{ planId, addons }, ...others], autopay: opts.autopay ?? account.autopay });
+  return { line: q.lines[0], lineCount: q.lineCount };
+}
+
+/** Monthly totals for a whole account (sum of per-line prices, so more than 5 lines still add up). */
+export function accountTotals(account: Account) {
+  const sum = (autopay: boolean) => round2(account.lines.reduce((acc, l) => acc + lineMonthly(account, l.id, { autopay }), 0));
+  const withAutopay = sum(true);
+  const withoutAutopay = sum(false);
+  return { monthly: account.autopay ? withAutopay : withoutAutopay, withAutopay, withoutAutopay, autopaySaving: round2(withoutAutopay - withAutopay) };
 }
 
 /** Monthly price for a brand-new line joining an account (or a brand-new account). */
 export function newLineMonthly(account: Account | null, planId: PlanId): number {
-  const lines = [...(account?.lines ?? []).map((l) => ({ planId: l.planId, addons: l.addons })), { planId }];
+  const lines = [{ planId }, ...(account?.lines ?? []).map((l) => ({ planId: l.planId, addons: l.addons }))];
   const q = quote({ lines, autopay: account?.autopay ?? false });
-  return q.lines[q.lines.length - 1].monthly;
-}
-
-export function accountQuote(account: Account) {
-  return quote({ lines: account.lines.map((l) => ({ planId: l.planId, addons: l.addons })), autopay: account.autopay });
+  return q.lines[0].monthly;
 }
 
 /** Subtotal + SAMPLE tax estimate, the way receipts on this site show it. */

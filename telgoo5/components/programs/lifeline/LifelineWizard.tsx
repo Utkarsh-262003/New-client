@@ -240,7 +240,7 @@ export function LifelineWizard({
           {step === 0 ? <StepAbout d={d} set={set} errors={errors} /> : null}
           {step === 1 ? <StepAddress d={d} set={set} errors={errors} /> : null}
           {step === 2 ? <StepHousehold d={d} set={set} errors={errors} /> : null}
-          {step === 3 ? <StepQualify d={d} set={set} errors={errors} goHousehold={() => edit(2)} /> : null}
+          {step === 3 ? <StepQualify d={d} set={set} errors={errors} goHousehold={() => go(2)} /> : null}
           {step === 4 ? <StepDocs d={d} set={set} errors={errors} /> : null}
           {step === 5 ? <StepConsent d={d} set={set} errors={errors} /> : null}
           {step === 6 ? <StepReview d={d} edit={edit} /> : null}
@@ -403,7 +403,7 @@ function StepAddress({ d, set, errors }: StepProps) {
           checked={d.temporary}
           onChange={(temporary) => set({ temporary })}
           title="This is a temporary address"
-          desc="For example, a shelter or somewhere you'll stay for a few months. That's fine — we'll check in every 90 days to confirm you still live there."
+          desc="For example, a shelter or somewhere you'll stay for a few months. That's fine — we'll check in regularly (every 90 days in this demo) to confirm you still live there."
         />
       </div>
     </div>
@@ -634,7 +634,7 @@ function StepReview({ d, edit }: { d: LifelineDraft; edit: (n: number) => void }
       {section(1, "Address", [
         { label: "Home", value: [d.address1, d.address2].filter(Boolean).join(", ") },
         { label: "City", value: `${d.city}, ${d.state} ${d.zip}` },
-        { label: "Temporary", value: d.temporary ? "Yes — we'll check in every 90 days" : "No" },
+        { label: "Temporary", value: d.temporary ? "Yes — we'll check in regularly" : "No" },
       ])}
       {section(2, "Household", [
         { label: "People", value: d.householdSize },

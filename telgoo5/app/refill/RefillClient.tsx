@@ -22,7 +22,6 @@ import {
 import { Illo, StepRail } from "@/components/viz";
 import { CardFields, LineStatusTag, ReceiptRows, validateCard, type CardErrors } from "@/components/self-service";
 import { ADDONS, PLANS, PLAN_BY_ID, type AddonId, type PlanId } from "@/lib/data/plans";
-import { quote } from "@/lib/pricing";
 import { date, digits, money, money2, phone, phoneInput } from "@/lib/format";
 import { addPayment, findLineByNumber, updateAccount, updateLine, useDemo, type Account, type Line, type Payment, type PaymentKind } from "@/lib/store";
 import { TEST } from "@/lib/test-values";
@@ -36,6 +35,7 @@ import {
   cardDeclines,
   daysLeft,
   extendRenewal,
+  lineQuote,
   maskName,
   patchExtMap,
   withTax,
@@ -81,13 +81,11 @@ function NumberFromQuery({ onNumber }: { onNumber: (n: string) => void }) {
 
 /** Itemised monthly price for one line, priced with the rest of its account, without autopay credit. */
 function lineItems(account: Account, line: Line, planId: PlanId): Item[] {
-  const q = quote({
-    lines: account.lines.map((l) => ({ planId: l.id === line.id ? planId : l.planId, addons: l.id === line.id && planId === "lite" ? l.addons.filter((a) => a !== "hotspot10") : l.addons })),
-    autopay: false,
-  });
-  const ql = q.lines[account.lines.findIndex((l) => l.id === line.id)];
+  const lq = lineQuote(account, line.id, { planId, autopay: false });
+  if (!lq) return [];
+  const ql = lq.line;
   const items: Item[] = [{ label: `${PLAN_BY_ID[planId].name} plan · 30 days`, amount: ql.base }];
-  if (ql.multiLine) items.push({ label: `Multi-line discount (${q.lineCount} lines)`, amount: ql.multiLine });
+  if (ql.multiLine) items.push({ label: `Multi-line discount (${account.lines.length} lines)`, amount: ql.multiLine });
   for (const id of line.addons) {
     const a = ADDONS.find((x) => x.id === id);
     if (!a || a.kind !== "recurring") continue;
@@ -363,7 +361,7 @@ export function RefillClient() {
         </p>
       ) : choice === "credit" ? (
         <p className={s.summaryNote}>
-          <Icon name="info" size={16} /> Credit is used first at the next renewal.
+          <Icon name="info" size={16} /> Credit stays on the account for later payments.
         </p>
       ) : (
         <p className={s.summaryNote}>
@@ -654,7 +652,7 @@ export function RefillClient() {
                         {receipt.newRenewsOn
                           ? `${phone(receipt.lineNumber)} is good until ${date(receipt.newRenewsOn)}.`
                           : receipt.payment.description === "Account credit"
-                            ? "The credit is on the account and will be used at the next renewal."
+                            ? "The credit is on the account, ready for later payments."
                             : `Your add-ons are live on ${phone(receipt.lineNumber)}.`}
                       </p>
                     </div>

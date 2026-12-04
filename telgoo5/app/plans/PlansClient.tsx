@@ -21,7 +21,7 @@ import {
   Tag,
 } from "@/components/ui";
 import { AddonChips, LineBadge, LineNetwork, PlanTiles, TermControl, termLabel } from "@/components/shop";
-import { ADDONS, MULTI_LINE_DISCOUNT, PLANS, PLAN_BY_ID, SAMPLE_TAX_RATE, TERMS, type AddonId, type PlanId, type Term } from "@/lib/data/plans";
+import { ADDONS, AUTOPAY_CREDIT, MULTI_LINE_DISCOUNT, PLANS, PLAN_BY_ID, SAMPLE_TAX_RATE, TERMS, type AddonId, type PlanId, type Term } from "@/lib/data/plans";
 import { money, money2, plural } from "@/lib/format";
 import { perLinePrice, quote } from "@/lib/pricing";
 import { MAX_LINES, PLAN_FACTS, USAGE_OPTIONS, USAGE_PICK, isPlanId, isTerm, sanitizeAddons, type Usage } from "@/lib/shop";
@@ -453,15 +453,16 @@ function Plans({ initial }: { initial: Init }) {
                 {money(MULTI_LINE_DISCOUNT[4])} with 4, {money(MULTI_LINE_DISCOUNT[5])} with 5. Lite lines count toward the total but aren&rsquo;t discounted.
               </Note>
               <Note n={6}>
-                3, 6 and 12-month terms are paid once, up front, and take 5%, 10% or 15% off plan prices (not add-ons). The {money(2)} autopay credit is for monthly
-                plans only.
+                {TERMS.filter((x) => x.months > 1).map((x) => x.months).join(", ").replace(/, (\d+)$/, " and $1")}-month terms are paid once, up front, and take{" "}
+                {TERMS.filter((x) => x.discount > 0).map((x) => `${Math.round(x.discount * 100)}%`).join(", ").replace(/, ([^,]+)$/, " or $1")} off plan prices (not add-ons). The{" "}
+                {money(AUTOPAY_CREDIT)} autopay credit is for monthly plans only.
               </Note>
               <Note n={7}>Prices exclude taxes and fees. We estimate them at {Math.round(SAMPLE_TAX_RATE * 100)}% (a sample rate) and show the figure before you pay.</Note>
             </>
           }
         >
           <div className={s.compareTools}>
-            <Switch label="Show prices with autopay" hint="Monthly plans only, $2 off each line." checked={tableAutopay} onChange={setTableAutopay} />
+            <Switch label="Show prices with autopay" hint={`Monthly plans only, ${money(AUTOPAY_CREDIT)} off each line.`} checked={tableAutopay} onChange={setTableAutopay} />
             <Sample>Sample pricing</Sample>
           </div>
           <div className={s.tableScroll} role="region" aria-labelledby="compare-title" tabIndex={0}>

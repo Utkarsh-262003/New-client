@@ -46,6 +46,7 @@ import { emailError, iccidError, imeiError, required } from "@/lib/validate";
 import {
   DECLINE_MESSAGE,
   EMPTY_CARD,
+  MAX_LINES,
   TEST_EID,
   areaCodeError,
   areaCodeForZip,
@@ -156,6 +157,7 @@ export function ActivateClient() {
 
   const pendingLines = useMemo(() => (hydrated && account ? account.lines.filter((l) => l.status === "pending") : []), [hydrated, account]);
   const pendingId = what.startsWith("line:") ? what.slice(5) : null;
+  const atLineCap = Boolean(hydrated && account && account.lines.length >= MAX_LINES);
   const pendingLine = pendingId && account ? (account.lines.find((l) => l.id === pendingId) ?? null) : null;
   const sim: SimType | null = pendingLine ? pendingLine.sim : what === "psim" || what === "esim" ? what : null;
 
@@ -209,6 +211,7 @@ export function ActivateClient() {
     e.preventDefault();
     if (!what) return setErrs({ what: "Choose what you're activating." });
     if (what.startsWith("line:") && !pendingLine) return setErrs({ what: "That line isn't waiting for activation any more." });
+    if (!what.startsWith("line:") && atLineCap) return setErrs({ what: `Accounts hold up to ${MAX_LINES} lines, and yours is full. Activate a waiting SIM from your order instead, or use a different account.` });
     next();
   }
 
@@ -540,6 +543,9 @@ export function ActivateClient() {
                   <p className={s.hint}>
                     <Icon name="info" size={16} /> Lines waiting from your order are listed first.
                   </p>
+                ) : null}
+                {atLineCap ? (
+                  <Status tone="warn">Accounts hold up to {MAX_LINES} lines, and yours is full, so only SIMs from your order can be activated here.</Status>
                 ) : null}
                 {hydrated && !account ? (
                   <Status>
@@ -1103,7 +1109,9 @@ function Success({
           </>
         ) : (
           <>
-            <Illo name="phone" className={s.simIllo} />
+            <span className={s.simIcon} aria-hidden>
+              <Icon name="sim" size={44} />
+            </span>
             <div className={s.howto}>
               <h3 className={s.howtoTitle}>Insert your SIM and restart</h3>
               <ol className={s.steps}>

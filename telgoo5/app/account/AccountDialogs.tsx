@@ -137,7 +137,7 @@ function PlanDialog({ account, line, ext, close, addCard }: { account: Account; 
   const cur = lineMonthly(account, line.id);
   const next = lineMonthly(account, line.id, { planId: pick });
   const diff = Math.round((next - cur) * 100) / 100;
-  const left = daysLeft(line.renewsOn);
+  const left = Math.max(1, Math.min(30, daysLeft(line.renewsOn)));
   const pro = withTax(prorate(Math.max(0, diff), left));
   const upgrade = pick !== line.planId && diff > 0;
   const downgrade = pick !== line.planId && diff <= 0;

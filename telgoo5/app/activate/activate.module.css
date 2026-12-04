@@ -364,10 +364,6 @@
   width: 11rem;
 }
 
-.simIllo {
-  width: 8rem;
-}
-
 .howto {
   display: grid;
   gap: var(--space-3);
@@ -404,4 +400,14 @@
   .headArt {
     display: none;
   }
+}
+
+.simIcon {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: var(--paper-3);
+  color: var(--ink);
 }

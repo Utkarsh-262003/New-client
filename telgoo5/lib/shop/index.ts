@@ -2,9 +2,9 @@
  * Shop helpers shared by /plans, /cart, /checkout and the confirmation page.
  * Pure functions only. Plan facts below are SAMPLE data derived from lib/data/plans.
  */
-import { ADDONS, MAX_LINES, PLANS, PLAN_BY_ID, type AddonId, type PlanId, type Term } from "@/lib/data/plans";
+import { ADDONS, ADDON_BY_ID, MAX_LINES, PLANS, PLAN_BY_ID, type AddonId, type PlanId, type Term } from "@/lib/data/plans";
 import type { Cart, CartLine, PortIn } from "@/lib/store";
-import { digits } from "@/lib/format";
+import { digits, money } from "@/lib/format";
 import { phoneError } from "@/lib/validate";
 
 export { MAX_LINES };
@@ -92,7 +92,7 @@ export const USAGE_OPTIONS: { value: Usage; label: string }[] = [
 export const USAGE_PICK: Record<Usage, { planId: PlanId; reason: string }> = {
   wifi: {
     planId: "lite",
-    reason: "You're on Wi‑Fi at home and work, so 3 GB covers maps and messages in between. If you run out, a 2 GB top-up is $5.",
+    reason: `You're on Wi‑Fi at home and work, so 3 GB covers maps and messages in between. If you run out, a 2 GB top-up is ${money(ADDON_BY_ID.data2.price)}.`,
   },
   some: {
     planId: "daily",
