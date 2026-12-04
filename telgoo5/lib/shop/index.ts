@@ -45,7 +45,6 @@ export interface PlanFacts {
   rollover: string;
   canadaMexico: string;
   multiLine: string;
-  perGb: string;
 }
 
 export const PLAN_FACTS: Record<PlanId, PlanFacts> = {
@@ -55,7 +54,6 @@ export const PLAN_FACTS: Record<PlanId, PlanFacts> = {
     rollover: "—",
     canadaMexico: "—",
     multiLine: "Not discounted",
-    perGb: "$3.33",
   },
   daily: {
     video: "SD · 480p",
@@ -63,7 +61,6 @@ export const PLAN_FACTS: Record<PlanId, PlanFacts> = {
     rollover: "1 month, up to 12 GB",
     canadaMexico: "—",
     multiLine: "Discounted",
-    perGb: "$1.67",
   },
   plus: {
     video: "HD · 1080p",
@@ -71,7 +68,6 @@ export const PLAN_FACTS: Record<PlanId, PlanFacts> = {
     rollover: "1 month",
     canadaMexico: "—",
     multiLine: "Discounted",
-    perGb: "$1.00",
   },
   unlimited: {
     video: "4K · 2160p",
@@ -79,7 +75,6 @@ export const PLAN_FACTS: Record<PlanId, PlanFacts> = {
     rollover: "Not needed",
     canadaMexico: "Talk, text & 5 GB",
     multiLine: "Discounted",
-    perGb: "—",
   },
 };
 

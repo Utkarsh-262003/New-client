@@ -1,0 +1,391 @@
+/* Setup guides: index + one panel per guide. Static line diagrams. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+}
+
+.index ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.indexLink {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1.5px solid var(--rule);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  transition: color var(--dur-1) var(--ease-out);
+}
+
+.index li:last-child .indexLink {
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.indexLink:hover {
+  color: var(--accent-text);
+}
+
+.indexLink:active {
+  color: var(--ink-2);
+}
+
+.indexNum {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  min-width: 2ch;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ------------------------------------------------ Guide panel */
+.guide {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.guideHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.guideIntro {
+  display: grid;
+  gap: var(--space-2);
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.guideMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.guideTitle {
+  font-size: var(--text-xl);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.on {
+  color: var(--ink-2);
+}
+
+.guideSummary {
+  color: var(--ink-2);
+  max-width: 58ch;
+}
+
+.guideControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+
+.toggle:hover {
+  border-color: var(--ink-3);
+}
+
+.toggle:active {
+  background: var(--paper-2);
+}
+
+.toggle svg {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.guideBody {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (max-width: 47.99rem) {
+  .toggle {
+    display: inline-flex;
+  }
+  .guideBody[data-open="false"] {
+    display: none;
+  }
+}
+
+.needs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.needsLabel {
+  font-weight: 600;
+  margin-right: var(--space-1);
+}
+
+.need {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------ Steps */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.step {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-3);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.diagram {
+  width: 88%;
+  height: auto;
+}
+
+.stepText {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+}
+
+.stepNum {
+  display: inline-grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+  align-self: start;
+}
+
+.stepTitle {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  padding-top: 0.15rem;
+}
+
+.stepBody {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+@media (max-width: 47.99rem) {
+  .step {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .art {
+    border-radius: var(--radius-2);
+  }
+}
+
+/* ------------------------------------------------ Diagram strokes */
+.dLine,
+.dFaint,
+.dAccent,
+.dAccentBold {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dLine {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.dFaint {
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.dAccent {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.dAccentBold {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.dDot {
+  fill: var(--accent);
+}
+
+/* ------------------------------------------------ APN table */
+.settings {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1.5px dashed var(--rule);
+}
+
+.settingsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.settingsTitle {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.settingsList {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-6);
+}
+
+@media (min-width: 48rem) {
+  .settingsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.settingsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3rem;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.settingsRow dt {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.settingsRow dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.copyWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.copyBtn {
+  width: 2rem;
+  height: 2rem;
+}
+
+.copyBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.blank {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  font-style: normal;
+}

@@ -136,7 +136,7 @@ export function ActivateClient() {
   const [checking, setChecking] = useState(false);
   const [planId, setPlanId] = useState<PlanId>("plus");
   const [numberMode, setNumberMode] = useState<"new" | "port">("new");
-  const [zip, setZip] = useState(TEST.zip);
+  const [zip, setZip] = useState<string>(TEST.zip);
   const [areaCode, setAreaCode] = useState("512");
   const [areaTouched, setAreaTouched] = useState(false);
   const [port, setPort] = useState<PortDraft>({ number: "", carrier: "", account: "", pin: "" });

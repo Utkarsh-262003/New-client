@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import {
   Button,
   Checkbox,
@@ -36,6 +36,7 @@ import {
 } from "@/lib/programs/lifeline";
 import { TEST } from "@/lib/test-values";
 import { DocUpload, filesToMeta, sampleFiles } from "./DocUpload";
+import { LifelineConfirmation } from "./LifelineConfirmation";
 import { QualifyFields } from "./QualifyFields";
 import { patchDraft, readDraft, useLifelineDraft, withoutDraft } from "./draft";
 import s from "./lifeline.module.css";
@@ -675,7 +676,6 @@ function StepReview({ d, edit }: { d: LifelineDraft; edit: (n: number) => void }
 
 /* ------------------------------------------------------------------ Confirmation slot */
 
-import { LifelineConfirmation } from "./LifelineConfirmation";
 
 function ConfirmationSlot({
   id,
@@ -684,7 +684,7 @@ function ConfirmationSlot({
   onCheckStatus,
 }: {
   id: string;
-  headingRef: React.RefObject<HTMLHeadingElement | null>;
+  headingRef: RefObject<HTMLHeadingElement | null>;
   onNew: () => void;
   onCheckStatus: (ref: string, email: string) => void;
 }) {

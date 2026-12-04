@@ -96,7 +96,7 @@ export function LineNetwork({ lines, max = 5, label }: { lines: NetLine[]; max?:
 
         {/* active links */}
         {lines.map((l, i) => (
-          <Link key={`${l.id}-${w > 0 ? "" : ""}${i}`} d={pathFor(i)} delay={firstIds.current?.has(l.id) ? i * 0.16 : 0} />
+          <Link key={`${l.id}-${i}`} d={pathFor(i)} delay={firstIds.current?.has(l.id) ? i * 0.16 : 0} />
         ))}
         {motion
           ? lines.map((l, i) => <PacketPath key={`p-${l.id}-${i}-${w}`} d={pathFor(i)} dur={2.6 + i * 0.35} delay={0.9 + i * 0.45} r={3.5} />)

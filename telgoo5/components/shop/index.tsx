@@ -152,7 +152,7 @@ export function TermControl({
   return (
     <div className={s.termControl}>
       <div className={s.termGroup}>
-        <p className={s.legend} id="term-label">
+        <p className={s.legend} aria-hidden>
           How often you pay
         </p>
         <Segmented<Term>
