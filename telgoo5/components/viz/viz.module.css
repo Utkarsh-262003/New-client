@@ -1,0 +1,534 @@
+/* Motion kit. Single-hue line work only. Animate transform, opacity and
+ * stroke-dashoffset — nothing else. Every loop is gated by [data-motion="on"]
+ * on <html> (set pre-paint by the head script) and by .on (set by React when
+ * the element is visible and motion is allowed).
+ */
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ------------------------------------------------ Draw-in */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+:global(html[data-motion="on"]) .draw {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--draw-dur, 1.4s) var(--ease-in-out) var(--draw-delay, 0s);
+}
+
+:global(html[data-motion="on"]) .seen .draw,
+:global(html[data-motion="on"]) .draw.seen {
+  stroke-dashoffset: 0;
+}
+
+.fadeIn {
+  opacity: 1;
+}
+
+:global(html[data-motion="on"]) .fadeIn {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out) var(--draw-delay, 0s);
+}
+
+:global(html[data-motion="on"]) .seen .fadeIn {
+  opacity: 1;
+}
+
+/* ------------------------------------------------ Signal rings */
+.rings {
+  color: var(--accent);
+}
+
+.ringStatic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.ringPulse {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.on .ringPulse {
+  animation: ringPulse 4.2s var(--ease-out) infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.orbit {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 0.5 7;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.7;
+}
+
+.on .orbit {
+  animation: spin 60s linear infinite;
+}
+
+.on .orbitReverse {
+  animation: spin 90s linear infinite reverse;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.core {
+  fill: currentColor;
+}
+
+/* ------------------------------------------------ Flowing strands */
+.strand {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.strandFlow {
+  stroke-dasharray: 2 14;
+}
+
+.on .strandFlow {
+  animation: flow 3.2s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+/* ------------------------------------------------ Radar */
+.radar {
+  color: var(--accent-text);
+}
+
+.radarGrid {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.radarRing {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  opacity: 0.45;
+}
+
+.sweep {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.radarActive .sweep {
+  opacity: 1;
+}
+
+.on.radarActive .sweep {
+  animation: spin 1.8s linear infinite;
+}
+
+.sweepFill {
+  fill: var(--accent);
+  opacity: 0.22;
+}
+
+.sweepEdge {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.blip {
+  fill: var(--accent);
+  stroke: var(--card);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+:global(html[data-motion="on"]) .blip {
+  animation: blipIn 500ms var(--ease-out) backwards;
+  animation-delay: var(--blip-delay, 0s);
+}
+
+@keyframes blipIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.blipHalo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.on .blipHalo {
+  animation: ringPulse 2.4s var(--ease-out) infinite;
+  animation-delay: var(--blip-delay, 0s);
+}
+
+.radarCore {
+  fill: var(--ink);
+}
+
+/* ------------------------------------------------ Scan (IMEI) */
+.scan {
+  color: var(--ink);
+}
+
+.phoneBody {
+  fill: var(--card);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.phoneDetail {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.scanBeam {
+  transform-box: view-box;
+  opacity: 0;
+}
+
+.scanning .scanBeam {
+  opacity: 1;
+}
+
+.on.scanning .scanBeam {
+  animation: beam 1.3s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes beam {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(128px);
+  }
+}
+
+.beamLine {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.beamGlow {
+  fill: var(--accent);
+  opacity: 0.16;
+}
+
+.resultMark {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.resultOk {
+  stroke: var(--accent-text);
+}
+
+.resultWarn {
+  stroke: var(--warn);
+}
+
+.resultFail {
+  stroke: var(--danger);
+}
+
+.resultBadge {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+:global(html[data-motion="on"]) .resultBadge {
+  animation: pop 420ms var(--ease-out) backwards;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------ Ring meter */
+.meter {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.meterTrack {
+  fill: none;
+  stroke: var(--paper-2);
+}
+
+.meterValue {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transform-box: view-box;
+}
+
+:global(html[data-motion="on"]) .meterValue {
+  transition: stroke-dashoffset 1.2s var(--ease-out);
+}
+
+/* Empty until scrolled into view — only when motion is on; static HTML shows the value. */
+:global(html[data-motion="on"]) .meterPending {
+  stroke-dashoffset: 1;
+}
+
+.meterValue.warn {
+  stroke: var(--warn);
+}
+
+.meterValue.danger {
+  stroke: var(--danger);
+}
+
+.meterUnlimited {
+  stroke-dasharray: 0.012 0.018;
+}
+
+.meterLabel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.meterValueText {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.meterSub {
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------ Step rail */
+.rail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  counter-reset: step;
+}
+
+.railStep {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.railTrack {
+  position: absolute;
+  top: 1rem;
+  left: 2.25rem;
+  right: 0.25rem;
+  height: 2px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.railStep:last-child .railTrack {
+  display: none;
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease-in-out);
+}
+
+.railStep[data-state="done"] .railFill {
+  transform: scaleX(1);
+}
+
+.railDot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+
+.railStep[data-state="current"] .railDot {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.railStep[data-state="current"] .railDot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+}
+
+:global(html[data-motion="on"]) .railStep[data-state="current"] .railDot::after {
+  animation: ringPulse 2.4s var(--ease-out) infinite;
+}
+
+.railStep[data-state="done"] .railDot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.railLabel {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.railStep[data-state="current"] .railLabel {
+  color: var(--ink);
+}
+
+@media (max-width: 40rem) {
+  .railLabel {
+    display: none;
+  }
+  .railStep[data-state="current"] .railLabel {
+    display: block;
+    position: absolute;
+    top: 2.5rem;
+    left: 0;
+    white-space: nowrap;
+    overflow: visible;
+  }
+  .rail {
+    padding-bottom: var(--space-6);
+  }
+}
+
+/* ------------------------------------------------ Line illustrations */
+.illo {
+  color: var(--ink);
+}
+
+.illoLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.illoAccent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.illoFill {
+  fill: var(--paper-3);
+  stroke: none;
+}
+
+.illoDot {
+  fill: var(--accent);
+}
+
+/* ------------------------------------------------ Reduced motion: final states, no loops */
+@media (prefers-reduced-motion: reduce) {
+  .ringPulse,
+  .blipHalo {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .orbit,
+  .strandFlow,
+  .sweep,
+  .scanBeam {
+    animation: none !important;
+  }
+  .draw {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .fadeIn {
+    opacity: 1 !important;
+  }
+}

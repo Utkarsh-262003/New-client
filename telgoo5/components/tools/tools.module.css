@@ -1,0 +1,121 @@
+/* Helpers for the tools page group (coverage, bring-your-phone, phones, stores).
+ * Tokens only. The only non-token colour is the product swatch, passed in as --swatch.
+ */
+
+/* ------------------------------------------------ Signal bars */
+.bars {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.barOn,
+.barOff {
+  transition: fill var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+}
+
+.barOn {
+  fill: var(--accent);
+}
+
+.barOff {
+  fill: var(--paper-3);
+}
+
+/* ------------------------------------------------ Strength meter (4 segments) */
+.meter {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 1.1rem);
+  gap: 3px;
+  align-items: center;
+}
+
+.meterSeg {
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-3);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.meterOn {
+  background: var(--accent);
+}
+
+/* ------------------------------------------------ Phone art */
+.phoneArt {
+  color: var(--ink);
+  width: 100%;
+}
+
+.artSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.plinth {
+  fill: var(--paper-3);
+}
+
+.fill {
+  opacity: 1;
+}
+
+:global(html[data-motion="on"]) .fill {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out) 250ms;
+}
+
+:global(html[data-motion="on"]) .artSeen .fill {
+  opacity: 1;
+}
+
+.body {
+  fill: var(--swatch, var(--paper-3));
+}
+
+.shade {
+  fill: var(--ink);
+  fill-opacity: 0.08;
+}
+
+.screen {
+  fill: var(--card);
+}
+
+.lensFill {
+  fill: var(--card);
+}
+
+.inkFill {
+  fill: var(--ink);
+}
+
+.accentFill {
+  fill: var(--accent);
+}
+
+/* Applied with .fill, so these win on opacity only after the reveal. */
+.artSeen .soft,
+.soft {
+  fill-opacity: 0.55;
+}
+
+.faint {
+  opacity: 0.45;
+}
+
+.front {
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .front {
+    transition: none;
+  }
+}
