@@ -59,21 +59,21 @@ Every form also has a dashed **Use test value** button that fills these in. **Re
 
 ## 2-minute demo script
 
-Open the site in a fresh browser window. Times are a guide.
+**Before you start:** click **Reset demo data** in the footer (or open a private/incognito window). The demo remembers carts, sign-ins and a signed-in agent from rehearsals, and this clears them. Times are a guide.
 
-**0:00 — The pitch (home).** "This is Telgoo5: prepaid 5G, minus the small print." Point at the bill builder: press **+** twice — each line becomes a phone orbiting the network, and the price recalculates with the multi-line discount. Toggle **Autopay** to show the credit. Say: *every condition is written in plain English next to the claim — no fine print.*
+**0:00 — The pitch (home).** "This is Telgoo5: prepaid 5G, minus the small print." In the *Build your bill* panel press **+** twice — each line becomes a phone orbiting the network and the price recalculates with the multi-line discount. Flip **Autopay** off and on to show the $2/line credit. Say: *every condition is written in plain English next to the claim — no fine print.*
 
-**0:20 — Before you switch.** Still on home, click the **78701** test chip under *Coverage by ZIP*, then the **iPhone, works** chip under *Will my phone work?* Both checks answer instantly.
+**0:20 — Before you switch.** Scroll to *Two checks*: click the **78701 · Strong city signal** chip under *Coverage by ZIP*, then **iPhone, works** under *Will my phone work?* Both answer instantly.
 
-**0:35 — Buy.** Click **Add 2 to cart**. In the cart, switch one line to **Transfer my number** and press **Use test value**. **Checkout** → use the test-data buttons on each step. On payment, first try the **declined card** to show the error, then the good card. **Place order** → the confirmation shows the new numbers and an eSIM QR (sample).
+**0:35 — Buy.** Scroll back up and click **Add 4 to cart**. In the cart, set one line to **Transfer my number** and press **Use test transfer**; optionally switch another line to **Physical SIM**. Click **Checkout** and press **Fill all with test data** on each step, then **Continue**. On *Payment*, press **Try a declined card**, continue, tick the terms and **Place order** — it is refused and nothing is charged. Press **Use a different card**, then **Test card**, and place the order again. The confirmation shows the new numbers and a sample eSIM QR.
 
-**1:05 — The account.** You are now signed in. Open **My account**: usage rings, renewal dates, change a plan (the price difference is calculated), toggle autopay, suspend a lost phone, get a transfer PIN.
+**1:05 — The account.** You are now signed in. Click your name (top right) for **My account**: usage rings, renewal dates, **Change plan** (the price difference is calculated), **Transfer PIN**, **Lost or stolen**, and the autopay switch under *Billing*.
 
-**1:25 — Self-service without signing in.** Go to **Refill**, use the test number, renew, pay → instant receipt. Mention **Activate** for SIM cards and eSIMs.
+**1:25 — Self-service without signing in.** Open **Refill** (top bar): **Use test value** → **Find line** → **Continue to payment** → **Test card** → **Pay** → instant receipt. Mention **Activate** for SIM cards and eSIMs — the physical SIM from the order is waiting there.
 
-**1:40 — Programs and partners.** **Lifeline**: run the eligibility checker, show the application wizard. **Agents**: sign in with the test agent and show that sales are attributed.
+**1:40 — Programs and partners.** **Lifeline**: in *Do you qualify?* press **Use test answers** for an instant result, then **Apply now** to show the application wizard. **Agents**: **Use test agent** → **Sign in**, and show the dashboard. Sales made while an agent is signed in are credited to that agent.
 
-**1:50 — Close.** Open the **Ask Telgoo5** assistant and type *"how much for 3 lines on unlimited?"* then *"coverage in 59330"*. Flip the theme toggle to show the night edition. "All of this runs in the browser — ready to wire to the Telgoo5 BSS when we go live."
+**1:50 — Close.** Open **Ask Telgoo5** (bottom right) and type *"how much for 3 lines on unlimited?"* then *"coverage in 59330"*. Press the sun/moon icon in the header to switch between the day and night editions (the site starts in whichever matches the computer's setting). "All of this runs in the browser — ready to wire to the Telgoo5 BSS when we go live."
 
 ## Project map
 
