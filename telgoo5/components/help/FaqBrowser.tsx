@@ -34,19 +34,26 @@ function CopyLink({ id }: { id: string }) {
   );
 }
 
-export function FaqAnswer({ faq }: { faq: Faq }) {
+/** The answer's link button + "Copy link". Shared with search results. */
+export function FaqActions({ faq }: { faq: Faq }) {
   const href = faqHref(faq);
+  return (
+    <div className={s.answerActions}>
+      {faq.link && href ? (
+        <Button href={href} variant="secondary" size="sm" icon="arrowRight">
+          {faq.link.label}
+        </Button>
+      ) : null}
+      <CopyLink id={faq.id} />
+    </div>
+  );
+}
+
+function FaqAnswer({ faq }: { faq: Faq }) {
   return (
     <div className={s.answer}>
       <p>{faq.a}</p>
-      <div className={s.answerActions}>
-        {faq.link && href ? (
-          <Button href={href} variant="secondary" size="sm" icon="arrowRight">
-            {faq.link.label}
-          </Button>
-        ) : null}
-        <CopyLink id={faq.id} />
-      </div>
+      <FaqActions faq={faq} />
     </div>
   );
 }
