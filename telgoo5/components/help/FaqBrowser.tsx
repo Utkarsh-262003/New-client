@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Accordion, Button, Note, Ref, Segmented, SectionHead, Spread } from "@/components/ui";
 import { FAQS, FAQ_CATEGORIES, type Faq, type FaqCategory } from "@/lib/data/faq";
-import { openAssistant, prefersReducedMotion } from "@/lib/help/dom";
+import { onHashTarget, openAssistant, prefersReducedMotion } from "@/lib/help/dom";
 import s from "./faq.module.css";
 
 type Cat = "all" | FaqCategory;
@@ -70,12 +70,7 @@ export function FaqBrowser() {
   }, []);
 
   // Deep links: /support#keep-number opens that answer.
-  useEffect(() => {
-    const sync = () => openFaq(decodeURIComponent(window.location.hash.slice(1)));
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, [openFaq]);
+  useEffect(() => onHashTarget(openFaq), [openFaq]);
 
   // Runs after the category switch has rendered the item.
   useEffect(() => {

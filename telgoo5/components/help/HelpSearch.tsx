@@ -78,7 +78,7 @@ export function SearchField({
           enterKeyHint="search"
           value={value}
           aria-describedby="help-q-status"
-          aria-controls="help-results"
+          aria-controls={value.trim() ? "help-results" : undefined}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Escape" && value) {
@@ -213,27 +213,27 @@ export function SearchResults({
             {hits.map(({ faq }) => {
               const kws = faq.keywords.filter((k) => matchesText(k, tokens));
               return (
-              <li key={faq.id} className={s.hit} id={`result-${faq.id}`}>
-                <Tag>{CAT_LABEL[faq.category]}</Tag>
-                <h3 className={s.hitQ}>
-                  <Hl text={faq.q} tokens={tokens} />
-                </h3>
-                {kws.length ? (
-                  <p className={s.alsoMatches}>
-                    Matches{" "}
-                    {kws.map((k, i) => (
-                      <span key={k}>
-                        {i ? ", " : ""}
-                        <Hl text={k} tokens={tokens} />
-                      </span>
-                    ))}
+                <li key={faq.id} className={s.hit} id={`result-${faq.id}`}>
+                  <Tag>{CAT_LABEL[faq.category]}</Tag>
+                  <h3 className={s.hitQ}>
+                    <Hl text={faq.q} tokens={tokens} />
+                  </h3>
+                  {kws.length ? (
+                    <p className={s.alsoMatches}>
+                      Matches{" "}
+                      {kws.map((k, i) => (
+                        <span key={k}>
+                          {i ? ", " : ""}
+                          <Hl text={k} tokens={tokens} />
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
+                  <p className={s.hitText}>
+                    <Hl text={faq.a} tokens={tokens} />
                   </p>
-                ) : null}
-                <p className={s.hitText}>
-                  <Hl text={faq.a} tokens={tokens} />
-                </p>
-                <FaqActions faq={faq} />
-              </li>
+                  <FaqActions faq={faq} />
+                </li>
               );
             })}
           </ol>

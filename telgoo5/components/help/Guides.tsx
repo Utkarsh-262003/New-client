@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { IconButton, Panel, Sample, Segmented, SectionHead } from "@/components/ui";
 import { GUIDES, PLATFORM_LABEL, hasPlatforms, stepsFor, type Guide, type Platform } from "@/lib/help/guides";
+import { onHashTarget } from "@/lib/help/dom";
 import { StepDiagram } from "./StepDiagram";
 import s from "./guides.module.css";
 
@@ -125,15 +126,13 @@ export function Guides() {
   const [open, setOpen] = useState<Record<string, boolean>>({});
 
   // A link to #guide-apn (from an FAQ or the outage checker) expands that guide on mobile.
-  useEffect(() => {
-    const sync = () => {
-      const id = window.location.hash.slice(1);
-      if (GUIDES.some((g) => g.anchor === id)) setOpen((o) => ({ ...o, [id]: true }));
-    };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
+  useEffect(
+    () =>
+      onHashTarget((id) => {
+        if (GUIDES.some((g) => g.anchor === id)) setOpen((o) => ({ ...o, [id]: true }));
+      }),
+    [],
+  );
 
   return (
     <div className={s.layout}>
@@ -152,7 +151,7 @@ export function Guides() {
           <ol>
             {GUIDES.map((g, i) => (
               <li key={g.id}>
-                <a href={`#${g.anchor}`} className={s.indexLink} onClick={() => setOpen((o) => ({ ...o, [g.anchor]: true }))}>
+                <a href={`#${g.anchor}`} className={s.indexLink}>
                   <span className={cx(s.indexNum, "tnum")}>{String(i + 1).padStart(2, "0")}</span>
                   <span>{g.short}</span>
                 </a>

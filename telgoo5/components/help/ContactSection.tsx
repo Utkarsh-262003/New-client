@@ -390,7 +390,7 @@ function Options() {
         />
       </div>
 
-      <Panel tone="mint" className={s.lang} aria-labelledby="lang-title">
+      <Panel tone="mint" as="aside" className={s.lang} aria-labelledby="lang-title">
         <p className="kicker">Language & accessibility</p>
         <h4 className={s.langTitle} id="lang-title">
           Hablamos <span className="hl">español</span>.

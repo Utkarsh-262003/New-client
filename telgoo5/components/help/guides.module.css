@@ -367,9 +367,11 @@
 }
 
 .code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
   overflow-wrap: anywhere;
   text-align: right;
 }

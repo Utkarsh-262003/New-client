@@ -152,7 +152,7 @@ export const FAQS: Faq[] = [
     q: "My data isn't working. What are the APN settings?",
     a: "Most phones set this automatically. If not, set APN to “telgoo5.data”, leave username and password blank, and restart the phone. Help → Guides has step-by-step screens.",
     keywords: ["apn", "data not working", "no internet", "mms", "settings"],
-    link: { label: "Open the guides", href: "/support" },
+    link: { label: "Open the APN guide", href: "/support#guide-apn" },
   },
   {
     id: "lifeline-what",
